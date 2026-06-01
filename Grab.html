@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dineesh Mahendran – Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --navy: #1b2a4a;
+            --charcoal: #2d3436;
+            --gold: #b08d3b;
+            --gold-light: #f5f0e4;
+            --text: #333333;
+            --text-secondary: #5a5a5a;
+            --text-light: #888888;
+            --rule: #d5d5d5;
+            --bg: #fafaf8;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        @page { size: A4; margin: 0; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            font-size: 9pt;
+            line-height: 1.45;
+            color: var(--text);
+            background: #b0b0b0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .page {
+            width: 210mm;
+            height: 297mm;
+            margin: 10mm auto;
+            background: #ffffff;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-break { page-break-before: always; break-before: page; }
+
+        /* ===== HEADER ===== */
+        .header {
+            padding: 13mm 18mm 11mm 18mm;
+            border-bottom: 1px solid var(--rule);
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 18mm;
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 30pt;
+            font-weight: 700;
+            color: var(--navy);
+            letter-spacing: 0.5px;
+            margin-bottom: 3pt;
+        }
+
+        .header-subtitle {
+            font-size: 10.5pt;
+            font-weight: 500;
+            color: var(--gold);
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            margin-bottom: 10pt;
+        }
+
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4pt 20pt;
+            font-size: 8.5pt;
+            color: var(--text-secondary);
+        }
+
+        .contact-row span {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .contact-row i {
+            color: var(--gold);
+            font-size: 8.5pt;
+            width: 12px;
+            text-align: center;
+        }
+
+        .contact-row a {
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+
+        /* ===== BODY ===== */
+        .body-content {
+            padding: 9mm 18mm 8mm 18mm;
+        }
+
+        /* ===== SECTIONS ===== */
+        .section {
+            margin-bottom: 9pt;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 11.5pt;
+            font-weight: 700;
+            color: var(--navy);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding-bottom: 4pt;
+            margin-bottom: 6pt;
+            border-bottom: 1px solid var(--rule);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 28px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        /* ===== SUMMARY ===== */
+        .summary {
+            font-size: 9pt;
+            color: var(--text);
+            line-height: 1.55;
+            text-align: justify;
+        }
+
+        /* ===== SKILLS ===== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5pt 24pt;
+        }
+
+        .skill-row {
+            display: flex;
+            gap: 6pt;
+            align-items: baseline;
+            padding: 2pt 0;
+        }
+
+        .skill-category {
+            font-weight: 600;
+            font-size: 8.5pt;
+            color: var(--navy);
+            white-space: nowrap;
+            min-width: 65pt;
+            flex-shrink: 0;
+        }
+
+        .skill-category::after {
+            content: ':';
+        }
+
+        .skill-items {
+            font-size: 8.5pt;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        /* ===== ENTRIES ===== */
+        .entry {
+            margin-bottom: 7pt;
+        }
+        .entry:last-child { margin-bottom: 0; }
+
+        .entry-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 1pt;
+        }
+
+        .entry-title {
+            font-size: 10pt;
+            font-weight: 600;
+            color: var(--charcoal);
+        }
+
+        .entry-org {
+            font-weight: 500;
+            color: var(--gold);
+        }
+
+        .entry-date {
+            font-size: 8pt;
+            color: var(--text-light);
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+
+        .entry-subtitle {
+            font-size: 8.5pt;
+            color: var(--text-light);
+            font-style: italic;
+            margin-bottom: 2pt;
+        }
+
+        .entry ul {
+            padding-left: 13pt;
+            margin-top: 2pt;
+        }
+
+        .entry ul li {
+            font-size: 8.5pt;
+            margin-bottom: 1.5pt;
+            line-height: 1.4;
+            color: var(--text-secondary);
+        }
+
+        .entry ul li::marker {
+            color: var(--gold);
+            font-size: 7pt;
+        }
+
+        /* ===== COMPACT LIST ===== */
+        .timeline-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .timeline-list li {
+            font-size: 8.5pt;
+            color: var(--text-secondary);
+            padding: 3pt 0 3pt 14pt;
+            border-left: 2px solid var(--rule);
+            position: relative;
+            line-height: 1.4;
+        }
+
+        .timeline-list li::before {
+            content: '';
+            position: absolute;
+            left: -4px;
+            top: 7pt;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+        }
+
+        .timeline-list li strong {
+            color: var(--charcoal);
+        }
+
+        /* ===== CERTIFICATIONS ===== */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4pt 20pt;
+        }
+
+        .cert-item {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 8.5pt;
+            color: var(--text);
+            padding: 3pt 0;
+        }
+
+        .cert-item i {
+            color: var(--gold);
+            font-size: 7pt;
+        }
+
+        .cert-item.pending {
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        .cert-item.pending i {
+            color: var(--text-light);
+        }
+
+        /* ===== LEADERSHIP ===== */
+        .leader-block {
+            padding: 8pt 12pt;
+            background: var(--gold-light);
+            border-left: 3px solid var(--gold);
+        }
+
+        .leader-block .leader-title {
+            font-weight: 600;
+            font-size: 9.5pt;
+            color: var(--navy);
+        }
+
+        .leader-block .leader-role {
+            font-size: 8.5pt;
+            color: var(--gold);
+            font-weight: 500;
+            margin-bottom: 3pt;
+        }
+
+        .leader-block p {
+            font-size: 8.5pt;
+            color: var(--text-secondary);
+            line-height: 1.45;
+        }
+
+        .leader-block .award-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 4pt;
+            font-size: 8pt;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        .leader-block .award-tag i {
+            font-size: 9pt;
+        }
+
+        /* ===== LANGUAGES ===== */
+        .lang-flex {
+            display: flex;
+            gap: 24pt;
+            font-size: 8.5pt;
+            color: var(--text-secondary);
+        }
+
+        .lang-flex strong {
+            color: var(--charcoal);
+        }
+
+        /* ===== TWO-COL FOOTER ===== */
+        .page-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--navy) 0%, var(--gold) 100%);
+        }
+
+        /* ===== PRINT ===== */
+        @media print {
+            body { background: #fff; }
+            .page {
+                margin: 0;
+                box-shadow: none;
+                page-break-after: always;
+            }
+            .page:last-child { page-break-after: avoid; }
+            .header::after,
+            .section-title::after,
+            .page-footer,
+            .leader-block,
+            .timeline-list li::before {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1 ==================== -->
+<div class="page">
+
+    <header class="header">
+        <h1>Dineesh Mahendran</h1>
+        <div class="header-subtitle">Cyber Risk · Security Automation · GRC Tooling</div>
+        <div class="contact-row">
+            <span><i class="fa-solid fa-location-dot"></i> Bukit Jalil, Kuala Lumpur, Malaysia</span>
+            <span><i class="fa-solid fa-phone"></i> +60 12-881 2805</span>
+            <span><i class="fa-solid fa-envelope"></i> <a href="mailto:dineesh.mahendran28@gmail.com">dineesh.mahendran28@gmail.com</a></span>
+            <span><i class="fa-brands fa-linkedin"></i> <a href="https://linkedin.com/in/dineesh-mahendran">linkedin.com/in/dineesh-mahendran</a></span>
+            <span><i class="fa-brands fa-github"></i> <a href="https://github.com/Nesh8005">github.com/Nesh8005</a></span>
+        </div>
+    </header>
+
+    <div class="body-content">
+
+        <!-- SUMMARY -->
+        <section class="section">
+            <h2 class="section-title">Professional Summary</h2>
+            <p class="summary">
+                Cybersecurity undergraduate and web developer focused on cyber risk, security automation and GRC tooling. Hands-on experience building Python-based security tools, mapping technical findings into structured documentation and working across vulnerability assessment, OSINT and secure development. Strong ability to connect technical security data with clear risk narratives, maintainable documentation and automation workflows.
+            </p>
+        </section>
+
+        <!-- ALIGNMENT -->
+        <section class="section">
+            <h2 class="section-title">Target Role Alignment</h2>
+            <ul class="summary" style="padding-left: 15pt;">
+                <li>Available from August 2026 for a 3–6 month commitment.</li>
+                <li>Python-based automation expert with focus on NIST mapping and documentation.</li>
+                <li>Hands-on with scan parsing, structured reporting, and maintainable technical handovers.</li>
+            </ul>
+        </section>
+ 
+        <!-- SKILLS -->
+        <section class="section">
+            <h2 class="section-title">Core Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-row">
+                    <span class="skill-category">Cyber Risk & GRC</span>
+                    <span class="skill-items">Risk documentation, NIST-style control mapping, evidence collection concepts, compliance tracking concepts, security reporting, NIST, OWASP</span>
+                </div>
+                <div class="skill-row">
+                    <span class="skill-category">Security Automation</span>
+                    <span class="skill-items">Python, Bash, JSON, Git, Docker, workflow automation, structured data processing, report generation</span>
+                </div>
+                <div class="skill-row">
+                    <span class="skill-category">APIs & Integrations</span>
+                    <span class="skill-items">REST APIs, API testing, Postman, SQL, data parsing, system integration fundamentals</span>
+                </div>
+                <div class="skill-row">
+                    <span class="skill-category">Dashboards & Docs</span>
+                    <span class="skill-items">Technical documentation, security dashboards, risk narratives, stakeholder-readable reporting, maintainable handover notes</span>
+                </div>
+                <div class="skill-row">
+                    <span class="skill-category">Security Tools</span>
+                    <span class="skill-items">Nmap, Wireshark, Burp Suite, SQLMap, Metasploit, tcpdump</span>
+                </div>
+                <div class="skill-row">
+                    <span class="skill-category">Web & Systems</span>
+                    <span class="skill-items">Linux, Windows, WordPress, HTML, CSS, JavaScript, PHP, databases, hosting</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section class="section">
+            <h2 class="section-title">Education</h2>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <span class="entry-title">BSc (Hons) Computer Science — Cyber Security — <span style="font-weight:400;">CGPA 3.52</span></span>
+                    <span class="entry-date">Nov 2025 – Dec 2028</span>
+                </div>
+                <div class="entry-subtitle">Asia Pacific University of Technology and Innovation (APU)</div>
+            </div>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <span class="entry-title">Diploma in Information Communication Technology — <span style="font-weight:400;">CGPA 3.0 · Merit</span></span>
+                    <span class="entry-date">Jul 2023 – Oct 2025</span>
+                </div>
+                <div class="entry-subtitle">Asia Pacific University of Technology and Innovation (APU)</div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section class="section">
+            <h2 class="section-title">Professional Experience</h2>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <span class="entry-title">Web Developer Intern — <span class="entry-org">PYRO IT</span></span>
+                    <span class="entry-date">Jul 2025 – Oct 2025</span>
+                </div>
+                <ul>
+                    <li>Used Git and GitHub for version-controlled workflows, improving traceability and handover quality.</li>
+                    <li>Maintained CMS and hosting environments, documenting technical changes for long-term reliability.</li>
+                    <li>Collaborated on UI/UX improvements while ensuring administrative panels followed secure access principles.</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <span class="entry-title">Freelance Web Developer</span>
+                    <span class="entry-date">Dec 2024 – Present</span>
+                </div>
+                <ul>
+                    <li>Managed hosting and database environments, applying routine security updates to mitigate vulnerabilities.</li>
+                    <li>Automated routine site backups and performance checks to improve reliability and reduce recovery effort.</li>
+                    <li>Documented technical configurations and maintenance steps to ensure seamless handover.</li>
+                </ul>
+            </div>
+        </section>
+
+    </div>
+
+    <div class="page-footer"></div>
+</div>
+
+<!-- ==================== PAGE 2 ==================== -->
+<div class="page page-break">
+
+    <div class="body-content" style="padding-top: 14mm;">
+
+        <!-- PROJECTS -->
+        <section class="section">
+            <h2 class="section-title">Security Automation & GRC Projects</h2>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <span class="entry-title">Nmap2NIST — <span class="entry-org">Compliance Automation Tool</span></span>
+                </div>
+                <div class="leader-role">Python / Security Automation</div>
+                <p>Built a Python-based automation tool that converts Nmap scan output into structured NIST-style control reporting, helping translate technical findings into risk and compliance documentation. Streamlined manual reporting by converting raw XML scan data into control-aligned outputs suitable for security review workflows.</p>
+            </div>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <span class="entry-title">CTF Sentinel — <span class="entry-org">OSINT Automation Tool</span></span>
+                </div>
+                <div class="leader-role">Python / OSINT Automation</div>
+                <p>Created a Python OSINT automation tool that integrates Nmap, Amass and Sherlock outputs into a repeatable reconnaissance workflow. Used structured parsing and NLP-assisted analysis to identify relevant indicators within raw scan data, reducing manual collection effort and improving documentation consistency.</p>
+            </div>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <span class="entry-title">Beyond the Blacklist — <span class="entry-org">Semantic AI Research</span></span>
+                    <span class="entry-date">2026 – Present</span>
+                </div>
+                <div class="leader-role">NLP / Security Research</div>
+                <p>Researched Transformer-based NLP approaches for phishing intent detection, exploring how semantic analysis can support automated threat classification beyond static blacklists. Documented the model concept, detection logic and potential security use cases for AI-assisted risk identification.</p>
+            </div>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <span class="entry-title">StrictCode — <span class="entry-org">Static Analysis Security Tool</span></span>
+                </div>
+                <div class="leader-role">SAST / Python</div>
+                <p>Designed a Python-based static analysis security tool to identify insecure coding patterns and improper input handling in generated source code. Documented detection logic and findings to support maintainable secure development workflows.</p>
+            </div>
+
+        </section>
+
+        <!-- COMPETITIONS -->
+        <section class="section">
+            <h2 class="section-title">Competitions & Hands-On Labs</h2>
+            <ul class="timeline-list">
+                <li><strong>UMCSTF 2026 (University Malaya)</strong> — 5th Place in the National Intervarsity Cybersecurity Challenge</li>
+                <li><strong>ELITE TecForte SOC Programme 2026</strong> — ~50-hour hands-on Security Operations Center program covering real-world SOC workflows, threat detection, and incident response</li>
+                <li><strong>International & National CTFs</strong> — Active competitor in <strong>UofTCTF 2026</strong>, <strong>Operation 0xCYNX</strong>, and global security labs.</li>
+                <li><strong>NexSec Intervarsity 2025</strong> — Top 20 finish in Cyber Forensics Challenge</li>
+            </ul>
+        </section>
+
+        <!-- CERTIFICATIONS -->
+        <section class="section">
+            <h2 class="section-title">Certifications</h2>
+            <div class="cert-grid">
+                <div class="cert-item"><i class="fa-solid fa-circle-check"></i> Cisco CCNA: Enterprise Networking, Security, and Automation — 2026</div>
+                <div class="cert-item"><i class="fa-solid fa-circle-check"></i> Red Hat System Administration I (RH124) — 2026</div>
+                <div class="cert-item"><i class="fa-solid fa-circle-check"></i> Google Cybersecurity Professional — 2025</div>
+                <div class="cert-item"><i class="fa-solid fa-circle-check"></i> TryHackMe Pre Security & Advent of Cyber — 2025</div>
+
+            </div>
+        </section>
+
+        <!-- LEADERSHIP & SPORTS -->
+        <section class="section">
+            <h2 class="section-title">Leadership & Extracurricular</h2>
+            
+            <div class="leader-block" style="margin-bottom: 8pt;">
+                <div class="leader-title">Rotaract Club of Klang Central</div>
+                <div class="leader-role">President-Elect & Three-Term Director</div>
+                <p>Led strategic community service and public relations initiatives. Managed team dynamics and coordinated large-scale events involving diverse stakeholders.</p>
+                <div class="award-tag"><i class="fa-solid fa-trophy"></i> Awarded "Most Performing Rotaractor"</div>
+            </div>
+
+            <div class="leader-block">
+                <div class="leader-title">Competitive Archery (School & District Representative)</div>
+                <div class="leader-role">Competitive Player — 11 Years</div>
+                <p>Consistently represented school and district in regional tournaments. Developed high levels of mental discipline, focus, and the ability to maintain performance under extreme pressure.</p>
+            </div>
+        </section>
+
+
+
+    </div>
+
+    <div class="page-footer"></div>
+</div>
+
+</body>
+</html>
